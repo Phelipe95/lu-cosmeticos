@@ -1,0 +1,124 @@
+.hero {
+  overflow: hidden;
+  padding-block: var(--space-8);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.title {
+  max-width: 11ch;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--color-primary);
+}
+
+.highlight {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.description {
+  max-width: 470px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  margin: var(--space-2) 0 0;
+  padding: var(--space-5) 0 0;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.highlightItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.highlightIcon {
+  display: grid;
+  place-items: center;
+  color: var(--color-accent);
+}
+
+.visual {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 380px);
+}
+
+.arch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 30%, rgb(255 255 255 / 0.9), transparent 55%),
+    linear-gradient(170deg, var(--color-tint) 0%, #ead8cc 100%);
+  border: 1px solid #e6d6ca;
+}
+
+.mark {
+  width: 34%;
+  filter: drop-shadow(0 18px 24px rgb(61 21 37 / 0.25));
+}
+
+.archCaption {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--color-primary);
+}
+
+.seal {
+  position: absolute;
+  left: -36px;
+  bottom: 36px;
+  width: 116px;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    padding-block: var(--space-7);
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .visual {
+    display: none;
+  }
+}

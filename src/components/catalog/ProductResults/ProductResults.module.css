@@ -1,0 +1,12 @@
+.count {
+  margin-bottom: var(--space-4);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.loading {
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}

@@ -1,0 +1,31 @@
+.frame {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-tint);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms ease;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 40%, #fff 0%, var(--color-tint) 70%);
+}
+
+.placeholderMark {
+  width: 22%;
+  min-width: 28px;
+  opacity: 0.35;
+}
+
+.dimmed {
+  filter: grayscale(0.8);
+  opacity: 0.75;
+}

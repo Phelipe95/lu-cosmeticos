@@ -1,0 +1,100 @@
+.area {
+  --ribbon-tilt: -1.6deg;
+  --logo-gap: 72px;
+
+  position: relative;
+  overflow-x: clip;
+  padding-block: var(--space-6);
+}
+
+/* Second ribbon behind, tilted the other way */
+.area::before {
+  content: '';
+  position: absolute;
+  inset: 50% -5% auto;
+  height: 58px;
+  translate: 0 -50%;
+  rotate: calc(var(--ribbon-tilt) * -1);
+  background: #ead8cc;
+}
+
+.ribbon {
+  position: relative;
+  width: 110%;
+  margin-left: -5%;
+  overflow: hidden;
+  rotate: var(--ribbon-tilt);
+  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  box-shadow: 0 10px 24px rgb(61 21 37 / 0.22);
+}
+
+/* Gold stitching along both edges */
+.ribbon::before,
+.ribbon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed rgb(195 154 95 / 0.75);
+  pointer-events: none;
+}
+
+.ribbon::before {
+  top: 6px;
+}
+
+.ribbon::after {
+  bottom: 6px;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 45s linear infinite;
+}
+
+.ribbon:hover .track {
+  animation-play-state: paused;
+}
+
+.half {
+  display: flex;
+  align-items: center;
+  gap: var(--logo-gap);
+  padding: 24px calc(var(--logo-gap) / 2);
+}
+
+.logo {
+  flex-shrink: 0;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+  user-select: none;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 760px) {
+  .area {
+    --logo-gap: 48px;
+    padding-block: var(--space-5);
+  }
+
+  .half {
+    padding-block: 18px;
+  }
+
+  .track {
+    animation-duration: 35s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

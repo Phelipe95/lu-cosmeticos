@@ -1,0 +1,54 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mark {
+  flex-shrink: 0;
+  height: auto;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--color-primary);
+}
+
+.highlight {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.sm .mark {
+  width: 28px;
+}
+
+.sm .name {
+  font-size: 1.45rem;
+}
+
+.lg .mark {
+  width: 40px;
+}
+
+.lg .name {
+  font-size: 2rem;
+}
+
+.light {
+  --brand-mark-fill: var(--color-text-inverse);
+  --brand-mark-letter: var(--color-primary-dark);
+}
+
+.light .name {
+  color: var(--color-text-inverse);
+}
+
+.light .highlight {
+  color: var(--color-gold);
+}
